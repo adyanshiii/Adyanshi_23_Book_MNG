@@ -3,26 +3,23 @@
 <html>
 <head><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"></head>
 <body class="container mt-5">
-    <h3>Library Inventory</h3>
+    <h3>Course List</h3>
     <a href="admin_dashboard.jsp" class="btn btn-secondary mb-3">Back</a>
     <table class="table table-bordered">
-        <thead class="thead-dark">
-            <tr><th>ID</th><th>Title</th><th>Author</th><th>Total</th><th>Available</th></tr>
-        </thead>
+        <thead class="thead-dark"><tr><th>ID</th><th>Course</th><th>Instructor</th><th>Seats Available</th></tr></thead>
         <tbody>
             <%
                 try {
                     Connection con = DBConnection.getConnection();
-                    ResultSet rs = con.prepareStatement("SELECT * FROM books").executeQuery();
+                    ResultSet rs = con.prepareStatement("SELECT * FROM courses").executeQuery();
                     while(rs.next()) {
             %>
             <tr>
-                <td><%= rs.getInt("book_id") %></td>
-                <td><%= rs.getString("title") %></td>
-                <td><%= rs.getString("author") %></td>
-                <td><%= rs.getInt("quantity") %></td>
-                <td style="font-weight:bold; color:<%= rs.getInt("available")>0?"green":"red" %>">
-                    <%= rs.getInt("available") %>
+                <td><%= rs.getInt("course_id") %></td>
+                <td><%= rs.getString("course_name") %></td>
+                <td><%= rs.getString("instructor") %></td>
+                <td style="font-weight:bold; color:<%= rs.getInt("available_seats")>0?"green":"red" %>">
+                    <%= rs.getInt("available_seats") %>
                 </td>
             </tr>
             <%

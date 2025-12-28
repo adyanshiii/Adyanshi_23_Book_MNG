@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Library Login</title>
+    <title>Course Student Login</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
 </head>
 <body class="container mt-5" style="background-color: #f4f4f4;">
-    <h2 class="text-center">Library Management System</h2>
+    <h2 class="text-center">Course Management System</h2>
     <div class="card p-4 mx-auto mt-4" style="width: 400px; shadow: 2px 2px 10px #aaa;">
         <h4 class="text-center mb-4">Admin Login</h4>
         <form action="login_process.jsp" method="post">
